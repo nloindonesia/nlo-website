@@ -76,7 +76,7 @@ git init
 git add .
 git commit -m "Website NLO dengan admin Supabase"
 git branch -M main
-git remote add origin https://github.com/awelogi/nlo-website.git
+git remote add origin https://github.com/nloindonesia/nlo-website.git
 git push -u origin main
 ```
 Lalu di GitHub: **Settings > Pages > Build and deployment > Source: Deploy from a branch**, pilih `main` dan folder `/ (root)`, klik **Save**. Situs aktif dalam 1 sampai 2 menit di `https://nloindonesia.com/`.
@@ -101,7 +101,7 @@ Tidak ada proses build. File yang perlu ditimpa saat pembaruan hanyalah file yan
 ### Domain: nloindonesia.com
 Situs memakai domain `nloindonesia.com` (file `CNAME` di root repo). DNS di Hostinger:
 - 4 record `A` untuk `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-- 1 record `CNAME` untuk `www` ke `awelogi.github.io`
+- 1 record `CNAME` untuk `www` ke `nloindonesia.github.io`
 Alamat lama `awelogi.github.io/nlo-website/` otomatis dialihkan ke domain ini oleh GitHub.
 Jika domain diganti: ubah `CNAME`, tag `canonical`/`og:url`/`og:image`/`twitter:image`/JSON-LD di `index.html` dan `gathering/index.html`, `sitemap.xml`, `robots.txt`, serta Site URL dan Redirect URLs di Supabase.
 
