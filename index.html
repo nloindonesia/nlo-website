@@ -311,6 +311,11 @@ footer.site-foot { border-top: 1px solid var(--line); padding: 64px 0 calc(36px 
 /* ---- upgrade: shared ---- */
 .wa-float { opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .3s, transform .3s, background .2s; }
 .wa-float.show { opacity: 1; transform: none; pointer-events: auto; }
+.back-top { position: fixed; right: 18px; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); z-index: 69; display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: var(--deep2); border: 1px solid var(--line2); box-shadow: 0 10px 24px rgba(0,0,0,.35); opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .3s, transform .3s, background .2s, border-color .2s; }
+.back-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.back-top:hover { text-decoration: none; background: var(--teal); border-color: var(--teal); }
+.back-top .ic { width: 20px; height: 20px; stroke: #fff; }
+@media (max-width: 720px) { .back-top { width: 42px; height: 42px; right: 14px; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); } }
 .skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--glow); color: var(--ink); padding: 10px 16px; border-radius: 10px; font-weight: 700; }
 .skip:focus { top: 12px; text-decoration: none; }
 img[loading="lazy"] { background: var(--deep); }
@@ -326,7 +331,7 @@ img[loading="lazy"] { background: var(--deep); }
 .faq details p strong { color: #fff; }
 .form-err { display: none; margin: -6px 0 14px; color: #ffb4a8; font-size: .9rem; font-weight: 600; }
 .form-err.on { display: block; }
-.field input[aria-invalid="true"] { border-color: #ff8f7d; }
+.field input[aria-invalid="true"], .field select[aria-invalid="true"] { border-color: #ff8f7d; }
 
 
 /* ---- hero foto ---- */
@@ -470,7 +475,7 @@ dialog.lightbox button { position: absolute; top: 8px; right: 8px; background: r
 </style>
 </head>
 <body data-page="home">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.6c2.6.2 4.6 2.2 5 5"/></symbol><symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H4a3 3 0 0 0 3 4M16 6h4a3 3 0 0 1-3 4"/><path d="M12 13v4M8 21h8M9 17h6"/></symbol><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol><symbol id="i-sunset" viewBox="0 0 24 24"><path d="M3 17h18"/><path d="M7 17a5 5 0 0 1 10 0"/><path d="M12 5v3M5.6 9.6l2 2M18.4 9.6l-2 2"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></symbol><symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/><path d="M9 9.5h.01M15 9.5h.01"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-4 7 4v13"/><path d="M9 21v-6h6v6"/></symbol><symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol><symbol id="i-gamepad" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="9" rx="4"/><path d="M8 11v3M6.5 12.5h3M15 12h.01M17 13.5h.01"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.6c2.6.2 4.6 2.2 5 5"/></symbol><symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H4a3 3 0 0 0 3 4M16 6h4a3 3 0 0 1-3 4"/><path d="M12 13v4M8 21h8M9 17h6"/></symbol><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol><symbol id="i-sunset" viewBox="0 0 24 24"><path d="M3 17h18"/><path d="M7 17a5 5 0 0 1 10 0"/><path d="M12 5v3M5.6 9.6l2 2M18.4 9.6l-2 2"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></symbol><symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/><path d="M9 9.5h.01M15 9.5h.01"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-4 7 4v13"/><path d="M9 21v-6h6v6"/></symbol><symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol><symbol id="i-gamepad" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="9" rx="4"/><path d="M8 11v3M6.5 12.5h3M15 12h.01M17 13.5h.01"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol></defs></svg>
 
 <a class="skip" href="#layanan">Lewati ke konten</a>
 <header class="site">
@@ -716,6 +721,7 @@ dialog.lightbox button { position: absolute; top: 8px; right: 8px; background: r
         <h2 data-cms="home.kontak.judul">Mari berkolaborasi bersama NLO.</h2>
         <p class="lead" data-cms="home.kontak.lead" style="margin-top:20px;">Kami siap merancang program pengembangan SDM yang tepat sasaran, terukur, dan berdampak nyata untuk pertumbuhan perusahaan Anda.</p>
         <ul class="contact-list">
+          <li><span class="v"><span class="icon-chip"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><span><small>Narahubung</small><span data-cms="kontak.pic">Helga Yuliana</span></span></span></li>
           <li><a data-cms-tel href="tel:+6287781018187"><span class="icon-chip"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><span><small>Telepon</small><span data-cms="kontak.telepon">+62 877-8101-8187</span></span></a></li>
           <li><a data-cms-mail href="mailto:needlearningorganizer@gmail.com"><span class="icon-chip"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><span><small>Email</small><span data-cms="kontak.email">needlearningorganizer@gmail.com</span></span></a></li>
           <li><span class="v"><span class="icon-chip"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span><span><small>Lokasi</small>Bandung, Jawa Barat</span></span></li>
@@ -730,12 +736,14 @@ dialog.lightbox button { position: absolute; top: 8px; right: 8px; background: r
         <p class="form-err" id="f-err" role="alert">Isi nama Anda terlebih dahulu.</p>
         <div class="field"><label for="f-pt">Perusahaan</label><input id="f-pt" name="pt" type="text" autocomplete="organization" placeholder="Nama perusahaan"></div>
         <div class="field"><label for="f-butuh">Kebutuhan</label>
-          <select id="f-butuh" name="butuh">
+          <select id="f-butuh" name="butuh" aria-describedby="f-err-butuh">
+            <option value="" disabled selected>Pilih kebutuhan&hellip;</option>
             <option>Training &amp; Development</option>
             <option>Research &amp; Assessment</option>
             <option>Employee Gathering</option>
             <option>Lainnya</option>
           </select></div>
+        <p class="form-err" id="f-err-butuh" role="alert">Pilih kebutuhan Anda terlebih dahulu.</p>
         <div class="field"><label for="f-pesan">Pesan</label><textarea id="f-pesan" name="pesan" placeholder="Jumlah peserta, tujuan, atau waktu yang direncanakan"></textarea></div>
         <button class="btn btn-solid" type="submit">Kirim lewat WhatsApp</button>
       </form>
@@ -777,12 +785,18 @@ dialog.lightbox button { position: absolute; top: 8px; right: 8px; background: r
   </div>
 </footer>
 
+<a class="back-top" href="#top" aria-label="Kembali ke atas halaman"><svg class="ic" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
 <aside aria-label="Kontak cepat"><a class="wa-float" data-cms-wa href="https://wa.me/6287781018187?text=Halo%20NLO%2C%20saya%20ingin%20berdiskusi%20tentang%20program%20PSDM." target="_blank" rel="noopener" aria-label="Chat WhatsApp dengan NLO"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span>Chat WhatsApp</span></a></aside>
 
 <script>
   (function(){
     var b = document.querySelector(".wa-float"); if (!b) return;
-    function t(){ if (window.scrollY > Math.min(560, window.innerHeight * .7)) b.classList.add("show"); else b.classList.remove("show"); }
+    var top = document.querySelector(".back-top");
+    function t(){
+      var on = window.scrollY > Math.min(560, window.innerHeight * .7);
+      b.classList.toggle("show", on);
+      if (top) top.classList.toggle("show", on);
+    }
     window.addEventListener("scroll", t, { passive: true }); t();
   })();
   function arrowNav(list, attr){
@@ -895,6 +909,9 @@ dialog.lightbox button { position: absolute; top: 8px; right: 8px; background: r
     var err = document.getElementById("f-err"), nm = f.elements["nama"];
     if (!v("nama")) { err.classList.add("on"); nm.setAttribute("aria-invalid", "true"); nm.focus(); return; }
     err.classList.remove("on"); nm.removeAttribute("aria-invalid");
+    var errB = document.getElementById("f-err-butuh"), bt = f.elements["butuh"];
+    if (!v("butuh")) { errB.classList.add("on"); bt.setAttribute("aria-invalid", "true"); bt.focus(); return; }
+    errB.classList.remove("on"); bt.removeAttribute("aria-invalid");
     var msg = "Halo NLO, saya " + v("nama") + (v("pt") ? " dari " + v("pt") : "") + ". Saya tertarik dengan " + v("butuh") + "." + (v("pesan") ? "\n\n" + v("pesan") : "");
     window.open("https://wa.me/" + ((window.NLO && window.NLO.wa) || "6287781018187") + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
   });
