@@ -378,8 +378,12 @@ img[loading="lazy"] { background: var(--deep); }
 .dl-card { display: flex; align-items: center; gap: 16px; margin-top: 18px; padding: 16px 20px; border-radius: var(--r); border: 1px dashed rgba(10,125,145,.45); color: var(--paper-ink); background: rgba(255,255,255,.6); transition: background .2s, border-color .2s; }
 .dl-card:hover { text-decoration: none; background: #fff; border-style: solid; }
 .dl-card .icon-chip { margin: 0; width: 46px; height: 46px; }
+.dl-card .dl-thumb { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; flex-shrink: 0; box-shadow: 0 2px 6px rgba(10,40,50,.25); }
 .dl-card strong { display: block; font-size: 1rem; }
 .dl-card small { display: block; color: #56707a; font-size: .86rem; }
+.dl-card-dark { margin-top: 22px; border-color: var(--line2); color: var(--text); background: rgba(255,255,255,.04); }
+.dl-card-dark:hover { background: rgba(255,255,255,.08); border-color: var(--glow); }
+.dl-card-dark small { color: var(--mist); }
 .btn .ic { width: 18px; height: 18px; stroke: currentColor; }
 /* ilustrasi lebih kaya */
 .art-wrap { position: relative; overflow: hidden; background:
@@ -488,8 +492,8 @@ dialog.lightbox button { position: absolute; top: 8px; right: 8px; background: r
     <nav aria-label="Utama">
       <ul id="menu">
         <li><a href="#tentang">Tentang</a></li>
-        <li><a href="#alur">Alur karier</a></li>
-        <li><a href="#riset">Riset</a></li>
+        <li><a href="training/">Alur karier</a></li>
+        <li><a href="riset/">Riset</a></li>
         <li><a href="gathering/">Employee Gathering</a></li>
         <li><a href="#pendekatan">Pendekatan</a></li>
         <li><a class="nav-cta" href="#kontak">Hubungi kami</a></li>
@@ -534,13 +538,13 @@ dialog.lightbox button { position: absolute; top: 8px; right: 8px; background: r
         <p class="lead" data-cms="home.layanan.lead">Dari pelatihan sepanjang siklus karier, riset berbasis data, sampai pengalaman gathering yang berkesan.</p>
       </div>
       <div class="grid g3">
-        <a class="card svc reveal" href="#alur">
+        <a class="card svc reveal" href="training/">
           <div class="art-wrap photo"><img data-cms-img="home.foto.training" src="img/svc-training.webp" srcset="img/svc-training-560.webp 560w, img/svc-training.webp 960w" sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1100px) 45vw, 380px" width="960" height="520" loading="lazy" decoding="async" alt="Sesi pelatihan di aula: puluhan peserta berseragam batik menyimak fasilitator di depan layar presentasi"></div>
           <h3>Training &amp; Development</h3>
           <p>Lima tahap pengembangan yang mengikuti siklus karier karyawan, dari onboarding sampai pre-retire.</p>
           <span class="link-arrow">Lihat alur karier</span>
         </a>
-        <a class="card svc reveal d1" href="#riset">
+        <a class="card svc reveal d1" href="riset/">
           <div class="art-wrap photo"><img data-cms-img="home.foto.riset" src="img/svc-riset.webp" srcset="img/svc-riset-560.webp 560w, img/svc-riset.webp 960w" sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1100px) 45vw, 380px" width="960" height="560" loading="lazy" decoding="async" alt="Simulasi pelayanan dan mystery shopper: peserta berpasangan mempraktikkan layanan sementara fasilitator memandu di depan layar"></div>
           <h3>Research &amp; Assessment</h3>
           <p>Mystery Shopper dan Customer Satisfaction Research untuk keputusan PSDM yang berbasis data.</p>
@@ -567,7 +571,7 @@ dialog.lightbox button { position: absolute; top: 8px; right: 8px; background: r
           <div class="who">VISI NLO</div>
         </div>
         <a class="dl-card" href="unduh/nlo-company-profile.pdf" download>
-          <span class="icon-chip"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></span>
+          <img class="dl-thumb" src="img/dl/company-profile-240.webp" srcset="img/dl/company-profile-240.webp 240w, img/dl/company-profile-480.webp 480w" sizes="46px" width="240" height="240" loading="lazy" decoding="async" alt="">
           <span><strong>Unduh company profile</strong><small>PDF, 9 halaman, 2,2 MB</small></span>
         </a>
       </div>
@@ -589,6 +593,7 @@ dialog.lightbox button { position: absolute; top: 8px; right: 8px; background: r
       <div class="section-head reveal">
         <h2 data-cms="home.alur.judul">Lima tahap, sesuai siklus karier karyawan.</h2>
         <p class="lead" data-cms="home.alur.lead">Dari hari pertama bergabung sampai masa purnabakti. Pilih tahap untuk melihat sasaran peserta dan program unggulannya.</p>
+        <a class="link-arrow" href="training/" style="margin-top:14px;">Lihat halaman lengkap Training &amp; Development</a>
       </div>
       <div class="stage-tabs reveal" role="group" aria-label="Pilih tahap karier">
         <button class="stage-tab" data-stage="0" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span class="num">01</span><span class="nm">Onboarding</span></button><button class="stage-tab" data-stage="1" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg><span class="num">02</span><span class="nm">Development</span></button><button class="stage-tab" data-stage="2" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg><span class="num">03</span><span class="nm">Promotion</span></button><button class="stage-tab" data-stage="3" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg><span class="num">04</span><span class="nm">Leadership</span></button><button class="stage-tab" data-stage="4" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-sunset"/></svg><span class="num">05</span><span class="nm">Pre-retire</span></button>
@@ -603,6 +608,7 @@ dialog.lightbox button { position: absolute; top: 8px; right: 8px; background: r
       <div class="section-head reveal">
         <h2 data-cms="home.riset.judul">Keputusan PSDM yang tepat dimulai dari data yang terukur.</h2>
         <p class="lead" data-cms="home.riset.lead">NLO juga menjadi mitra riset perusahaan lewat assessment dan evaluasi program untuk menemukan perbaikan yang berbasis data.</p>
+        <a class="link-arrow" href="riset/" style="margin-top:14px;">Lihat halaman lengkap Research &amp; Assessment</a>
       </div>
       <div class="grid g2">
         <article class="card reveal">
@@ -631,7 +637,11 @@ dialog.lightbox button { position: absolute; top: 8px; right: 8px; background: r
           <h2 data-cms="gathering.hero.judul">The Art of Gathering</h2>
           <p class="sub">Beyond Gathering, Creating Meaningful Experiences</p>
           <blockquote>Karena tim hebat tidak hanya dibangun di ruang meeting, tetapi melalui pengalaman yang mereka jalani bersama.</blockquote>
-          <div class="actions"><a class="btn btn-solid" href="gathering/">Lihat program gathering</a><a class="btn btn-ghost" href="unduh/nlo-katalog-the-art-of-gathering.pdf" download><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Unduh katalog</a></div>
+          <div class="actions"><a class="btn btn-solid" href="gathering/">Lihat program gathering</a></div>
+          <a class="dl-card dl-card-dark" href="unduh/nlo-katalog-the-art-of-gathering.pdf" download>
+            <img class="dl-thumb" src="img/dl/katalog-gathering-240.webp" srcset="img/dl/katalog-gathering-240.webp 240w, img/dl/katalog-gathering-480.webp 480w" sizes="46px" width="240" height="240" loading="lazy" decoding="async" alt="">
+            <span><strong>Unduh katalog gathering</strong><small>PDF, 21 halaman, 9,2 MB</small></span>
+          </a>
         </div>
         <div class="thumbs photo-thumbs">
           <figure><img src="img/hero-team-building.webp" srcset="img/hero-team-building-420.webp 420w, img/hero-team-building.webp 710w" sizes="(max-width: 960px) calc(100vw - 72px), 520px" width="710" height="473" loading="lazy" decoding="async" alt="Peserta bermain permainan tim di dalam ruangan dengan wahana tiup"><figcaption>Team Building</figcaption></figure>
@@ -763,8 +773,8 @@ dialog.lightbox button { position: absolute; top: 8px; right: 8px; background: r
         <h2 class="foot-h">Jelajahi</h2>
         <ul>
           <li><a href="#tentang">Tentang</a></li>
-          <li><a href="#alur">Alur karier</a></li>
-          <li><a href="#riset">Riset &amp; assessment</a></li>
+          <li><a href="training/">Alur karier</a></li>
+          <li><a href="riset/">Riset &amp; assessment</a></li>
           <li><a href="gathering/">Employee Gathering</a></li>
           <li><a href="#pendekatan">Pendekatan</a></li>
           <li><a href="#kerjasama">Cara kerja sama</a></li>
